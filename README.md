@@ -21,6 +21,8 @@ run it using this simulator.
 
 We assume that you already have Go, Rust, and Docker installed.
 
+Please use Go 1.23.x or older because we found that the newer versions don't build Geth v1.14.11
+
 Install Lighthouse and Geth.
 ```sh
 # Lighthouse
@@ -47,6 +49,7 @@ Install Shadow
 sudo apt-get install -y cmake findutils libclang-dev libc-dbg libglib2.0-0 libglib2.0-dev make netbase python3 python3-networkx xz-utils util-linux gcc g++
 git clone https://github.com/shadow/shadow.git
 cd shadow
+git checkout v3.2.0 # Install the latest version of Shadow
 ./setup build --clean
 ./setup install
 echo 'export PATH="${PATH}:/home/${USER}/.local/bin"' >> ~/.bashrc && source ~/.bashrc
